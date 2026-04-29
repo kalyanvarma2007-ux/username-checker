@@ -1,0 +1,34 @@
+{
+  "name": "username-checker",
+  "version": "0.1.0",
+  "private": true,
+  "dependencies": {
+    "react": "^19.2.5",
+    "react-dom": "^19.2.5",
+    "react-scripts": "5.0.1",
+    "concurrently": "^8.2.2",
+    "serve": "^14.2.1"
+  },
+  "scripts": {
+    "start": "concurrently \"npm run server\" \"npm run dev-client\"",
+    "server": "cd backend && npm start",
+    "client": "npm run build && npx serve -s build -l 3000",
+    "dev-client": "react-scripts start",
+    "build": "react-scripts build",
+    "install-server": "cd backend && npm install",
+    "install-all": "npm install && npm run install-server"
+  },
+  "proxy": "http://localhost:5000",
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  }
+}
